@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Analog - Rafi Zulfikar</title>
+    <style>
+        /* TEMA ANALOG / VINTAGE STYLE */
+        :root {
+            --bg-color: #f4efe2; /* Warna kertas koran lama */
+            --text-color: #2b2b2b; /* Hitam tinta mesin tik */
+            --border-color: #4a4a4a;
+            --accent-color: #8b263e; /* Merah marun pudar */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace; /* Font mesin tik */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 3px double var(--border-color);
+            padding: 20px;
+            background-color: #fffdf9;
+            box-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Navigasi Menu Analog */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        nav button {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Konten Halaman */
+        .page {
+            display: none; /* Sembunyikan semua halaman dulu */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block; /* Tampilkan halaman yang aktif */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        /* Gaya Khusus Halaman 1 (Home) */
+        .home-content {
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 4px solid var(--border-color);
+            border-radius: 0px; /* Khas analog kaku */
+            margin: 15px 0;
+            filter: sepia(50%) grayscale(20%); /* Efek foto lawas */
+        }
+
+        .slogan {
+            font-style: italic;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 10px;
+            border-left: 3px solid var(--accent-color);
+            background: #fcf8f0;
+        }
+
+        /* Gaya Khusus Halaman 2 (Biodata) */
+        .biodata-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .biodata-table td {
+            padding: 10px;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .biodata-table td:first-child {
+            font-weight: bold;
+            width: 30%;
+        }
+
+        /* Gaya Khusus Halaman 3 (Skill) */
+        ul.skill-list {
+            list-style-type: square;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .skill-section {
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-container {
+            background-color: #e0e0e0;
+            border: 1px solid var(--border-color);
+            height: 20px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            background-color: var(--text-color);
+            height: 100%;
+            text-align: right;
+            padding-right: 5px;
+            color: var(--bg-color);
+            font-size: 0.8rem;
+            line-height: 20px;
+        }
+
+        /* Gaya Khusus Halaman 4 (Portofolio) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        /* Gaya Khusus Halaman 5 (Kontak) */
+        .contact-info p {
+            margin-bottom: 12px;
+        }
+        
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>RAFI ZULFIKAR</h1>
+            <p>Jurnal & Portofolio Digital - Umur 16 Tahun</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="bukaHalaman('home')">[ 1. HOME ]</button>
+            <button class="nav-btn" onclick="bukaHalaman('biodata')">[ 2. BIODATA ]</button>
+            <button class="nav-btn" onclick="bukaHalaman('skill')">[ 3. SKILL ]</button>
+            <button class="nav-btn" onclick="bukaHalaman('portofolio')">[ 4. KARYA ]</button>
+            <button class="nav-btn" onclick="bukaHalaman('kontak')">[ 5. KONTAK ]</button>
+        </nav>
+
+        <div id="home" class="page active">
+            <h2>Selamat Datang</h2>
+            <div class="home-content">
+                <img src="pake_foto_kamu.jpg" alt="Foto Profil Rafi Zulfikar" class="profile-img">
+                <h3>Rafi Zulfikar</h3>
+                <p class="slogan">"Jangan takut gagal, karena orang pintar pun pasti pernah membuat kesalahan"</p>
+            </div>
+        </div>
+
+        <div id="biodata" class="page">
+            <h2>Biodata Diri</h2>
+            <table class="biodata-table">
+                <tr>
+                    <td>Nama Lengkap</td>
+                    <td>: Rafi Zulfikar</td>
+                </tr>
+                <tr>
+                    <td>Kelas</td>
+                    <td>: 10A</td>
+                </tr>
+                <tr>
+                    <td>Jurusan</td>
+                    <td>: TKJ (Teknik Komputer & Jaringan)</td>
+                </tr>
+                <tr>
+                    <td>Hobi</td>
+                    <td>: Bermain Game</td>
+                </tr>
+                <tr>
+                    <td>Cita-Cita</td>
+                    <td>: Pengusaha (Memiliki Bisnis)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="skill" class="page">
+            <h2>Kemampuan / Skill</h2>
+            
+            <p>Daftar keahlian yang saat ini sedang saya tekuni dan kembangkan:</p>
+            <br>
+
+            <ul class="skill-list">
+                <li>HTML & Web Dasar</li>
+                <li>Editing Video / Foto</li>
+                <li>Gaming & Strategi</li>
+                <li>Berjualan / Kewirausahaan</li>
+            </ul>
+
+            <table class="biodata-table">
+                <thead>
+                    <tr style="background-color: #eee;">
+                        <th style="padding: 5px; text-align: left;">Bidang Keahlian</th>
+                        <th style="padding: 5px; text-align: left;">Tingkat Penguasaan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML (Tipis-tipis)</td>
+                        <td>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 40%;">40%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Editing</td>
+                        <td>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 65%;">65%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Gaming</td>
+                        <td>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 90%;">90%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Berjualan</td>
+                        <td>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 75%;">75%</div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="portofolio" class="page">
+            <h2>Karya & Pencapaian</h2>
+            <p>Berikut adalah arsip dokumentasi game Free Fire (Epep) dan pencapaian saya:</p>
+            <br>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="sertifikat.jpg.jpeg" alt="Sertifikat Epep">
+                    <p><b>Sertifikat Epep</b></p>
+                    <p style="font-size: 0.8rem;">Bukti turnamen/pencapaian game Free Fire.</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="skor_tinggi.jpg.jpeg" alt="Skor Tinggi Game">
+                    <p><b>Skor Tinggi Game</b></p>
+                    <p style="font-size: 0.8rem;">Rekor skor tertinggi yang berhasil dicapai.</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="skin_senjata.jpg.jpeg" alt="Skin Senjata Epep">
+                    <p><b>Skin Senjata Epep</b></p>
+                    <p style="font-size: 0.8rem;">Koleksi skin senjata andalan di Free Fire.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="kontak" class="page">
+            <h2>Hubungi Saya</h2>
+            <div class="contact-info">
+                <p><b>Surat Elektronik (Email):</b><br>
+                   <a href="mailto:mangprangattack21@gmail.com">mangprangattack21@gmail.com</a>
+                </p>
+                <p><b>Instagram:</b><br>
+                   <a href="https://instagram.com/username_kamu" target="_blank">@rafi_zulfikar (Klik di sini)</a>
+                </p>
+                <p><b>WhatsApp:</b><br>
+                   <a href="https://wa.me/6285723531536" target="_blank">+62 857-2353-1536 (Hubungi Langsung)</a>
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 - Rafi Zulfikar. Dibuat dengan mesin ketik digital.</p>
+        </footer>
+    </div>
+
+    <script>
+        function bukaHalaman(idHalaman) {
+            // 1. Sembunyikan semua elemen dengan kelas 'page'
+            let semuaHalaman = document.querySelectorAll('.page');
+            semuaHalaman.forEach(halaman => {
+                halaman.classList.remove('active');
+            });
+
+            // 2. Hilangkan status 'active' dari semua tombol navigasi
+            let semuaTombol = document.querySelectorAll('.nav-btn');
+            semuaTombol.forEach(tombol => {
+                tombol.classList.remove('active');
+            });
+
+            // 3. Tampilkan halaman yang dipilih
+            document.getElementById(idHalaman).classList.add('active');
+
+            // 4. Kasih efek 'active' ke tombol yang sedang diklik
+            // Mencari tombol yang punya fungsi onclick sesuai idHalaman
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
